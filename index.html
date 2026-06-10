@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lelet Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+}
+
+body{
+    background:#f5f5f7;
+    color:#1d1d1f;
+}
+
+/* HEADER */
+header{
+    background:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eaeaea;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.cart-btn{
+    background:#111;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    padding:60px 40px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+    font-weight:600;
+}
+
+.hero p{
+    margin-top:10px;
+    color:#666;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    font-size:16px;
+}
+
+.price{
+    margin:8px 0;
+    font-weight:600;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:12px;
+    background:#111;
+    color:white;
+    cursor:pointer;
+}
+
+/* CART */
+.cart-overlay{
+    position:fixed;
+    top:0;
+    right:-400px;
+    width:360px;
+    height:100%;
+    background:white;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.15);
+    transition:0.3s;
+    padding:20px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+}
+
+.cart-overlay.open{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    cursor:pointer;
+    font-size:18px;
+}
+
+.item{
+    border-bottom:1px solid #eee;
+    padding:10px 0;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:5px;
+}
+
+.qty button{
+    border:none;
+    background:#eee;
+    padding:4px 10px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.total{
+    margin-top:auto;
+    font-size:18px;
+    font-weight:600;
+}
+
+.checkout{
+    margin-top:10px;
+    background:#00c853;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.clear{
+    margin-top:10px;
+    background:#111;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* FLOAT CART BUTTON */
+.float-cart{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#111;
+    color:white;
+    padding:14px 18px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Lelet Store</div>
+    <button class="cart-btn" onclick="toggleCart()">Carrinho 🛒</button>
+</header>
+
+<section class="hero">
+    <h1>Acessórios Para seu celular e Dia a dia</h1>
+    <p>Capinhas, térmicos e acessórios elegantes para o seu dia a dia</p>
+</section>
+
+<section class="products">
+
+    <div class="card">
+        <h3>Capa Premium</h3>
+        <div class="price">R$ 39,90</div>
+        <button onclick="add('Capa Premium',39.9)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h3>Capinha Silicone</h3>
+        <div class="price">R$ 15,00</div>
+        <button onclick="add('Capinha Silicone',29.9)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h3>Garrafa Térmica</h3>
+        <div class="price">R$ 59,90</div>
+        <button onclick="add('Garrafa Térmica',59.9)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h3>Copo Térmico</h3>
+        <div class="price">R$ 49,90</div>
+        <button onclick="add('Copo Térmico',49.9)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h3>Película Privacidade</h3>
+        <div class="price">R$ 19,90</div>
+        <button onclick="add('Película Privacidade',19.9)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h3>Protetor de Câmera</h3>
+        <div class="price">R$ 4,90</div>
+        <button onclick="add('Protetor de Câmera',4.9)">Adicionar</button>
+    </div>
+
+</section>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart">
+    <div class="cart-header">
+        <h2>Seu Carrinho</h2>
+        <span class="close" onclick="toggleCart()">✖</span>
+    </div>
+
+    <div id="items"></div>
+
+    <div class="total">Total: R$ <span id="total">0.00</span></div>
+
+    <button class="checkout" onclick="checkout()">Finalizar no WhatsApp</button>
+    <button class="clear" onclick="clearCart()">Esvaziar carrinho</button>
+</div>
+
+<div class="float-cart" onclick="toggleCart()">
+🛒 <span id="count">0</span>
+</div>
+
+<script>
+let cart = [];
+
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("open");
+}
+
+function add(name, price){
+    let item = cart.find(i => i.name === name);
+    if(item) item.qty++;
+    else cart.push({name, price, qty:1});
+    update();
+}
+
+function change(name, v){
+    let item = cart.find(i => i.name === name);
+    item.qty += v;
+    if(item.qty <= 0) cart = cart.filter(i => i.name !== name);
+    update();
+}
+
+function update(){
+    let box = document.getElementById("items");
+    box.innerHTML = "";
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(i=>{
+        total += i.price * i.qty;
+        count += i.qty;
+
+        box.innerHTML += `
+        <div class="item">
+            <b>${i.name}</b><br>
+            R$ ${i.price.toFixed(2)}
+            <div class="qty">
+                <button onclick="change('${i.name}',-1)">-</button>
+                ${i.qty}
+                <button onclick="change('${i.name}',1)">+</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("count").innerText = count;
+}
+
+function checkout(){
+    let msg = "Olá! quero comprar:%0A";
+    cart.forEach(i=>{
+        msg += `${i.name} x${i.qty} - R$ ${(i.price*i.qty).toFixed(2)}%0A`;
+    });
+    msg += `Total: R$ ${document.getElementById("total").innerText}`;
+
+    window.open("https://wa.me/5521996758541?text=" + msg, "_blank");
+}
+
+function clearCart(){
+    cart = [];
+    update();
+}
+</script>
+
+</body>
+</html>
